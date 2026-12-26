@@ -5,6 +5,15 @@ All notable changes to `esp-idf-cpp` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (pre-1.0 experimental `0.x`).
 
+## [0.3.4] - 2026-12-27
+
+### Added
+- **Affiliation Disclaimer (`README.md`):** Added an identical one-line independent/non-affiliation disclaimer at line 1 of the root `README.md` and all 13 published component `README.md` files (`components/idf_cpp*/README.md`) so it renders at the top of every ESP Component Registry package page.
+- **Governance & Completion Planning:** Updated `AGENTS.md` (mandating the disclaimer on new components and recording the `2026-12-27` delegation guide update), `docs/internal/DELEGATION_STRATEGY_AND_GUIDELINES.md`, `docs/ROADMAP.md` (no-stub-release policy and dedicated `wip/mode-b-contracts` branch), `docs/internal/planning/09_PHASE_2_EXECUTION_PLAN.md`, and added `docs/internal/planning/11_COMPLETION_MASTER_PLAN.md`.
+
+### Changed
+- **Lockstep Versioning:** Bumped `IDF_CPP_VERSION_PATCH` to `4` (`0.3.4`) and updated all 13 `idf_component.yml` manifests, component `README.md` install snippets, `dependencies.lock`, `.github/ISSUE_TEMPLATE/bug_report.yml`, and docs in lockstep for ESP Component Registry publication.
+
 ## [0.3.3] - 2026-12-25
 
 ### Added

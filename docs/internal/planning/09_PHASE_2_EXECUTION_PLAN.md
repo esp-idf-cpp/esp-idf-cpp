@@ -7,7 +7,7 @@
 
 > [!IMPORTANT]
 > **Fresh-Conversation Cold-Start Contract.**
-> This document is the authoritative, self-contained **Phase 2 Execution Specification** for a fresh **Gemini 4 Neon (High)** `/goal` coordinator session (preferred over `Orchestrator (Neon)` execution turns per empirical R1–R4 tier mapping in [`DELEGATION_STRATEGY_AND_GUIDELINES.md`](../DELEGATION_STRATEGY_AND_GUIDELINES.md) §1 so every `Model="inherit"` Red-Team Auditor and Arbiter unconditionally runs on `gemini-4-neon-high`).
+> This document is the authoritative, self-contained **Phase 2 Execution Specification** for a fresh **Option 1A `Gemini 4 Neon (Medium)`** `/goal` coordinator session spawning explicit **`Model="Gemini Neon (High)"`** Tier-1 Audits/Arbiters when prompt-authorized (or standalone **`Gemini 4 Neon (High)`** when hands-off `'inherit'` execution is preferred, per [`DELEGATION_STRATEGY_AND_GUIDELINES.md`](../DELEGATION_STRATEGY_AND_GUIDELINES.md) §1, updated `2026-12-27`).
 > Read §1 orientation files first, execute **WS 2.0 → Wave 2A → Wave 2B → Wave 2C → Wave 2D → WS 2.5** in order with full gate checkpoints after every wave, and stop cleanly after creating the Phase 2 GPG-signed commit. **Do NOT start Phase 3 (`C09`–`C17B`).**
 
 ---
@@ -25,15 +25,19 @@ Phase 2 executes the **lower-stack half (`10` chunks: `C01_rem`, `C02A`, `C02B`,
    - Partition Phase 2's 10 chunks into `27` cohesive header-only `components/idf_cpp_<domain>/` `INTERFACE` packages so downstream consumers link/configure only required ESP-IDF modules and target-conditional `REQUIRES` (`usb_serial`, `tsens`, `esp_driver_dac`, `ulp`, etc.).
 3. **Immediate Two-Tier Self-Contained Documentation (`Contract-Verified [Mode B+]`):**
    - Author both **Tier-A `.hpp` Delta-Only inline contracts** and **Tier-B `docs/api/<domain>.md` self-contained developer guides** (labeled `Contract-Verified [Mode B+]`) during Phase 2 while Leg-2 architects hold ESP-IDF `.rst` docs in warm context — keeping `CHARTER-105` (`tools/lint_charter.py`) green continuously.
-4. **Link-Safe `idf_cpp/idf_cpp.hpp` Umbrella & Harness Isolation During Phases 2–5:**
-   - Keep [`components/idf_cpp/include/idf_cpp/idf_cpp.hpp`](../../../components/idf_cpp/include/idf_cpp/idf_cpp.hpp), [`components/idf_cpp/CMakeLists.txt`](../../../components/idf_cpp/CMakeLists.txt), and `main/` strictly limited to link-complete components (`idf_cpp_core` now; Phase 2 components join `idf_cpp/idf_cpp.hpp` as their `.cpp` bodies land in Phase 6).
+4. **Dedicated Contracts Branch, No-Stub-Release Policy & `main` Isolation During Phases 2–5:**
+   - **No Stub Releases:** Only implementation-complete, link-complete, test-verified components receive public `v*` release tags, `idf_component.yml` manifests, or ESP Component Registry publication. **Phase 2 MUST NOT create a `v0.4.0` (or any `v*`) release tag.**
+   - **Dedicated Branch (`wip/mode-b-contracts`):** Execute Phases 2–5 contract-only work on a dedicated branch (e.g., `wip/mode-b-contracts`, rebased/continued from `wip/phase2-wave2a-contracts` over current `main`) so `main` stays 100% implementation-complete, packable by `.github/workflows/ci.yml`, and releasable at all times. Components merge into `main` (and join `idf_cpp/idf_cpp.hpp` + `idf_component.yml` + a `v0.4.x`/`v0.5.x` tag) only as their Phase 6 `.cpp` implementations and mirrored Unity tests land.
+   - Keep [`components/idf_cpp/include/idf_cpp/idf_cpp.hpp`](../../../components/idf_cpp/include/idf_cpp/idf_cpp.hpp), [`components/idf_cpp/CMakeLists.txt`](../../../components/idf_cpp/CMakeLists.txt), and `main/` strictly limited to link-complete components (`idf_cpp_core` + Stage 1A/1B shipped components).
    - Verify all `27` Phase 2 contract components across `esp32`, `esp32s2`, and `esp32s3` via isolated `%TEMP%` verification projects in `tools/phase2/verify_phase2_gates.py` + `tools/lint_charter.py --compile-commands ...`.
 
 ### Explicit Phase 2 Non-Goals (Strictly Out of Scope)
 - **Do NOT** start Phase 3 upper-stack chunks (`C09`–`C17B`: Storage/VFS, Security/PSA/TLS, Wi-Fi, Netif/LwIP, Protocols/Prov/Registry, BT/BLE/Mesh/NimBLE).
 - **Do NOT** write `.cpp` driver implementations, Leg-3 mirrored test `.cpp` files, or Phase 4 `/swarm` seam edits (capture cross-domain seam requests in design reports and `00_PHASE_2_MASTER_SUMMARY_AND_SEAM_INPUTS.md`).
 - **Do NOT** modify read-only external repos (`${IDF_PATH}`, `${MOTIVATING_PROJECT_PATH}`, `beruang-lsp-mcp`).
+- **Do NOT** create a public `v*` release tag, add `idf_component.yml` manifests to header-only stub components, or merge unimplemented stub components onto `main` (commit Phase 2 strictly on the dedicated `wip/mode-b-contracts` branch).
 - **Do NOT** run physical `<serial-port>` HIL flashing (Phase 2 emits header-only contracts with no new compiled drivers; Phase 1 `18/18` regression gate uses build + QEMU).
+- **Do NOT** read, reference, or copy `esp-cpp/espp` source, API shapes, or design opinions during Phase 2. Phase 2 produces pure ESP-IDF `v6.1` header-only contracts, Tier-B docs, and Leg-1 ledgers; any `espp` discovery or quarantined lessons-digest work is **deferred to pre-Phase 6** (see WS 2.5 handoff hook).
 
 ---
 
@@ -54,15 +58,15 @@ Phase 2 executes the **lower-stack half (`10` chunks: `C01_rem`, `C02A`, `C02B`,
    - Call `list_projects` first; if `esp-idf-v61`, `esp-idf-cpp`, or `motivating-firmware-project` are missing after a restart, re-index with `persistence: false` (using CLI for `esp-idf-v61` per `01_MCP_CONCURRENCY_AND_QEMU_REPORT.md` §1).
 
 3. **Register 5 Reusable Custom Subagent Roles (`define_subagent`):**
-   Never use `.agents/agents/*.md` `tools:` lists or built-in `research` for MCP/shell work:
+   Never use `.agents/agents/*.md` `tools:` lists or built-in `research` for MCP/shell work. Model assignments follow [`DELEGATION_STRATEGY_AND_GUIDELINES.md`](../DELEGATION_STRATEGY_AND_GUIDELINES.md) (`2026-12-27`): **`"Gemini Helium (High)"`** is the default workhorse (`'flash'` still aliases legacy Hydrogen); **`'pro'` (`gemini-helium-tiered-xhigh`) / `"Gemini Helium (XHigh)"`** is reserved for high-ROI Tier-1 architecture or 1-step escalation; **`"Gemini Neon (High)"`** (prompt-authorized; fallback `'inherit'` under `Neon (High)`) handles Tier-1 arbitration and escalated audits:
 
 | Custom Role `Name` | Default `Model` | Permissions | Standing Role & Isolation Boundary |
 | :--- | :---: | :--- | :--- |
-| **`phase2-systems-engineer`** | `'pro'` | `Write=True`, `MCP=True`, `Subagents=False` | Python tooling (`prepare_phase2_inputs.py`, `lint_charter.py` update, `verify_phase2_gates.py`), isolated S0/S1 CMake verification builds |
-| **`phase2-leg1-extractor`** | `'pro'` | `Write=False`, `MCP=True`, `Subagents=False` | Blind Leg-1 `test_apps/` extractor: inspects **only** `<Chunk>_leg1_tests.json` & ESP-IDF `test_apps/**`; **forbidden** from reading `components/idf_cpp*` or Phase 2 design docs |
-| **`phase2-blind-completeness`** | `'pro'` | `Write=False`, `MCP=True`, `Subagents=False` | Tier-1 Analyst 1: bottom-up symbol/flag/error/`S0`/`S1` inventory from `<Chunk>_leg2_surface.json`, raw `.h`, `.rst`, `soc_caps.h`; **forbidden** from reading `test_apps/` |
-| **`phase2-blind-architect`** | `'pro'` | `Write=True`, `MCP=True`, `Subagents=False` | Tier-1 Analyst 2 (safety spec draft) or Arbiter-approved `.hpp`/`docs/api/*.md` writer, and Tier-2 Author: emits `CMakeLists.txt`, `.hpp` contracts, Tier-B `docs/api/<domain>.md`, and `<Chunk>_design_report.md`; **forbidden** from reading `test_apps/` |
-| **`phase2-neon-auditor-arbiter`** | **`'inherit'`** (`gemini-4-neon-high`) | `Write=False`, `MCP=True`, `Subagents=False` | Fresh zero-context Tier-1 Arbiter & Tier-2 Red-Team Auditor: strictly reads raw ESP-IDF `.h`/`.rst`/`soc_caps.h` **BEFORE** opening any author draft (`INDEPENDENT_AUDIT_PLAYBOOK.md`) |
+| **`phase2-systems-engineer`** | **`"Gemini Helium (High)"`** | `Write=True`, `MCP=True`, `Subagents=False` | Python tooling (`prepare_phase2_inputs.py`, `lint_charter.py` update, `verify_phase2_gates.py`), isolated S0/S1 CMake verification builds (1-step escalation to `'pro'`/`"Gemini Helium (XHigh)"` on stall) |
+| **`phase2-leg1-extractor`** | **`"Gemini Helium (High)"`** | `Write=False`, `MCP=True`, `Subagents=False` | Blind Leg-1 `test_apps/` extractor: inspects **only** `<Chunk>_leg1_tests.json` & ESP-IDF `test_apps/**`; **forbidden** from reading `components/idf_cpp*` or Phase 2 design docs (escalate to `'pro'` only on dense multi-macro suites) |
+| **`phase2-blind-completeness`** | **`"Gemini Helium (High)"`** | `Write=False`, `MCP=True`, `Subagents=False` | Tier-1 Analyst 1: bottom-up symbol/flag/error/`S0`/`S1` inventory from `<Chunk>_leg2_surface.json`, raw `.h`, `.rst`, `soc_caps.h`; **forbidden** from reading `test_apps/` |
+| **`phase2-blind-architect`** | **`'pro'` / `"Gemini Helium (XHigh)"`** *(Tier 1)*; **`"Gemini Helium (High)"`** *(Tier 2)* | `Write=True`, `MCP=True`, `Subagents=False` | Tier-1 Analyst 2 (safety spec draft) or Arbiter-approved `.hpp`/`docs/api/*.md` writer, and Tier-2 Author: emits `CMakeLists.txt`, `.hpp` contracts, Tier-B `docs/api/<domain>.md`, and `<Chunk>_design_report.md`; **forbidden** from reading `test_apps/` (Tier-2 escalates to `'pro'`/`"Gemini Helium (XHigh)"` after 1 stall) |
+| **`phase2-neon-auditor-arbiter`** | **`"Gemini Neon (High)"`** *(Tier 1 & escalations)*; **`'inherit'`** (`Neon Medium`) *(bounded Tier 2)* | `Write=False`, `MCP=True`, `Subagents=False` | Fresh zero-context Tier-1 Arbiter & Tier-2 Red-Team Auditor: strictly reads raw ESP-IDF `.h`/`.rst`/`soc_caps.h` **BEFORE** opening any author draft (`INDEPENDENT_AUDIT_PLAYBOOK.md`). Fallback if explicit `"Gemini Neon (High)"` unavailable: UI flip to `Neon (High)` + `Model="inherit"`. |
 
 - **Host RAM Discipline (7.7 GB Host RAM, `ADR-013`):** Path A shares `1` `clangd.exe` (`~166 MB` private); cap active concurrent subagents at **max `3`–`4` per wave turn**, and use `xtensa-esp32*-elf-g++ -fsyntax-only` rather than concurrent heavy `clangd` queries inside parallel fan-outs.
 - **Artifact Persistence Note:** Read-only roles (`Write=False`) return their JSON/Markdown outputs in their completion reply, and Coordinator persists them cleanly to `docs/phase2/ledgers/` or `docs/phase2/audits/`.
@@ -81,7 +85,7 @@ flowchart TD
     W2D --> G2D["Checkpoint Gate 2D"] --> WS25["WS 2.5: Full 7-Gate Run + 00_PHASE_2_MASTER_SUMMARY_AND_SEAM_INPUTS.md + README.md + GPG Commit"]
 ```
 
-### WS 2.0 — Tooling & Multi-Component Harness Preparation (`phase2-systems-engineer`, `'pro'`)
+### WS 2.0 — Tooling & Multi-Component Harness Preparation (`phase2-systems-engineer`, `"Gemini Helium (High)"`)
 
 1. **`tools/phase2/prepare_phase2_inputs.py`:**
    - Reads `docs/phase0/idf_v61_header_manifest.json`, `docs/phase0/idf_v61_test_manifest.json`, `docs/phase0/layer_c_decisions.json`, and `docs/phase1/C01_core_test_ledger.json`.
@@ -151,22 +155,30 @@ flowchart TD
 
 For each wave (`2A`: `C01_rem`, `C02A`, `C02B`; `2B`: `C03`, `C04`; `2C`: `C05`, `C06`; `2D`: `C07`, `C08`, `C18`):
 1. **Parallel Fan-Out (Max `3`–`4` Subagents Active):**
-   - Launch `phase2-leg1-extractor` (`'pro'`, blind to C++) per chunk → Coordinator persists `docs/phase2/ledgers/<Chunk>_test_ledger.json`.
-   - **For Tier-1 chunks (`2A`, `2B`):** Launch `phase2-blind-completeness` (`'pro'`) AND `phase2-blind-architect` (`'pro'`, returning draft spec in reply first) in parallel → Fresh `phase2-neon-auditor-arbiter` (`'inherit'`) reads raw `.h`/`.rst` first, reconciles completeness + safety into `docs/phase2/audits/<Chunk>_audit_or_arbiter.md` → `phase2-blind-architect` writes the arbiter-locked `.hpp` contracts, `CMakeLists.txt`, Tier-B `docs/api/<domain>.md`, and `docs/phase2/<Chunk>_design_report.md`.
-   - **For Tier-2 chunks (`2C`, `2D`):** Launch `phase2-blind-architect` (`'pro'`) to emit `.hpp` contracts, `CMakeLists.txt`, Tier-B `docs/api/<domain>.md`, and `docs/phase2/<Chunk>_design_report.md` → Spawn **fresh** `phase2-neon-auditor-arbiter` (`'inherit'`) reading raw `.h`/`.rst` first (`audits/<Chunk>_audit_or_arbiter.md`); escalate to Tier 1 if architectural ambiguity surfaces, and iterate via `send_message` with the author until `0` open `BLOCKER`/`MAJOR` findings remain.
+   - Launch `phase2-leg1-extractor` (`"Gemini Helium (High)"`, blind to C++) per chunk → Coordinator persists `docs/phase2/ledgers/<Chunk>_test_ledger.json`.
+   - **For Tier-1 chunks (`2A`, `2B`):** Launch `phase2-blind-completeness` (`"Gemini Helium (High)"`) AND `phase2-blind-architect` (`'pro'` / `"Gemini Helium (XHigh)"`, returning draft spec in reply first) in parallel → Fresh `phase2-neon-auditor-arbiter` (`"Gemini Neon (High)"`; fallback `'inherit'` under `Neon (High)`) reads raw `.h`/`.rst` first, reconciles completeness + safety into `docs/phase2/audits/<Chunk>_audit_or_arbiter.md` → `phase2-blind-architect` (`"Gemini Helium (High)"` for mechanical emission of arbiter-locked spec, or `'pro'` if complex) writes the arbiter-locked `.hpp` contracts, `CMakeLists.txt`, Tier-B `docs/api/<domain>.md`, and `docs/phase2/<Chunk>_design_report.md`.
+   - **For Tier-2 chunks (`2C`, `2D`):** Launch `phase2-blind-architect` (`"Gemini Helium (High)"`; 1-step escalation to `'pro'` / `"Gemini Helium (XHigh)"` on stall) to emit `.hpp` contracts, `CMakeLists.txt`, Tier-B `docs/api/<domain>.md`, and `docs/phase2/<Chunk>_design_report.md` → Spawn **fresh** `phase2-neon-auditor-arbiter` (`'inherit'` under `Neon (Medium)` for routine bounded Tier-2 reviews, escalating to `"Gemini Neon (High)"` on any non-trivial lifetime/ISR/DMA/concurrency hazard or Tier-1 escalation) reading raw `.h`/`.rst` first (`audits/<Chunk>_audit_or_arbiter.md`), and iterate via `send_message` with the author until `0` open `BLOCKER`/`MAJOR` findings remain.
 2. **Mandatory Wave Checkpoint Gate:**
    Run `tools/phase2/verify_phase2_gates.py --wave <WaveId>` + `tools/lint_charter.py` and fix 100% of warnings/errors before starting the next wave.
 
 ### WS 2.5 — Master Synthesis, Full 7-Gate Run & GPG-Signed Commit
-1. Author `docs/phase2/00_PHASE_2_MASTER_SUMMARY_AND_SEAM_INPUTS.md` consolidating accounting (`283` remaining S1 + `1` `esp_pthread.h`, `27` components, `27` `docs/api/*.md`, `1,198` active S0+S1 `TEST_CASE`s), verification status (`Contract-Verified [Mode B+]`), and cross-domain Phase 4 `/swarm` seam collision inputs (Seam #1 `DMA/Cache`, Seam #2 `EventLoop`, Seam #6 `PM/Sleep/Interrupts`, plus `gpio`/`spi`/`i2s`/`lcd` ↔ Phase 3 consumers).
+1. Author `docs/phase2/00_PHASE_2_MASTER_SUMMARY_AND_SEAM_INPUTS.md` consolidating accounting (`283` remaining S1 + `1` `esp_pthread.h`, `27` components, `27` `docs/api/*.md`, `1,198` active S0+S1 `TEST_CASE`s), verification status (`Contract-Verified [Mode B+]`), cross-domain Phase 4 `/swarm` seam collision inputs (Seam #1 `DMA/Cache`, Seam #2 `EventLoop`, Seam #6 `PM/Sleep/Interrupts`, plus `gpio`/`spi`/`i2s`/`lcd` ↔ Phase 3 consumers), and the **Deferred Pre-Phase 6 `espp` Discovery Hook** below so Phase 6 captures runtime/implementation lessons across both Phase 2 and Phase 3 overlapping domains in one unified pass.
+
+> [!NOTE]
+> **Deferred Pre-Phase 6 Hook — Unified `espp` Discovery & Quarantined Lessons Digests:**
+> Because Phases 2–5 produce pure ESP-IDF `v6.1` header contracts and lock cross-domain seams without `.cpp` driver bodies or Leg-3 mirrors, `esp-cpp/espp` exploration is deliberately deferred until **pre-Phase 6** (before `.cpp` implementation and Leg-3/Leg-4 test waves begin). At pre-Phase 6:
+> 1. **Step D1 (Broad, Shallow Discovery — `"Gemini Helium (Medium)"`):** Pin `espp` to one commit/tag, check MIT license, and perform a single broad, shallow sweep across **all** Phase 2 + Phase 3 components entering Phase 6 implementation (skimming READMEs, headers, manifests, Kconfig, CI/tests — not line-by-line `.cpp` bodies) to rate *lessons density* (`NONE`/`LOW`/`MEDIUM`/`HIGH`) and propose `APPLY`/`SKIP` in `docs/phase6/espp_discovery/01_DISCOVERY_MATRIX.md`.
+> 2. **Step D2 (Final Determination — fresh clean-room `'inherit'` `Neon (Medium)`, escalating to `"Gemini Neon (High)"` only on ADR ambiguity):** Read only the matrix (never `espp` source), ratify/amend `APPLY`/`SKIP` (defaulting to `SKIP` when unsure), and emit `docs/phase6/espp_discovery/00_DISCOVERY_DECISION.md` (`FINAL`).
+> 3. **Step D3 (Quarantined Digests — `"Gemini Helium (High)"` per selected component, 1-step escalation to `'pro'`/`"Gemini Helium (XHigh)"`):** Emit ≤1-page neutral fact sheets (`digests/<component>_lessons.md`: driver/silicon quirks, `SOC_*` gates, teardown/DMA/ISR pitfalls, test ideas — **zero `espp` code, identifiers, or API shapes**; provenance isolated in `digests/<component>_provenance.md`), spot-checked by a fresh reviewer before release.
+> 4. **Quarantine Consumption:** Feed digests **only** as an unverified Shard Delta to Phase 6 `.cpp` implementers (Charter + ESP-IDF headers override) and as a post-checklist omission cross-check to Leg-4 Parity Auditors. Keep Leg 1 and Leg 3 strictly blind to `espp` and never copy `espp` code.
 2. Run full `tools/phase2/verify_phase2_gates.py --wave all`, `tools/lint_charter.py --profile repo` & `--profile consumer`, and `tools/phase1/verify_phase1_gates.py`.
-3. Update `README.md` (`Phase 2` → **Completed (`Contract-Verified [Mode B+]`)**, `Phase 3` → **Next Up**), emit the Phase 2 walkthrough artifact, check GPG cache (`gpg-connect-agent "keyinfo <GPG_KEYGRIP>" /bye`, pausing to ask user to unlock if uncached), and create the signed commit.
+3. Update `README.md` on the contracts branch (`Phase 2` → **Completed (`Contract-Verified [Mode B+]`, untagged on `wip/mode-b-contracts`)**, `Phase 3` → **Next Up**), emit the Phase 2 walkthrough artifact, check GPG cache (`gpg-connect-agent "keyinfo <GPG_KEYGRIP>" /bye`, pausing to ask user to unlock if uncached), and create the GPG-signed commit on `wip/mode-b-contracts` (**no `v*` release tag**).
 
 ---
 
 ## 3. Concise 3-Layer Subagent Prompt Templates
 
-### Template A — Blind Leg-1 Extractor (`phase2-leg1-extractor`, `'pro'`)
+### Template A — Blind Leg-1 Extractor (`phase2-leg1-extractor`, `"Gemini Helium (High)"`)
 ```text
 [LAYER 1 — PLAYBOOKS: read_file BEFORE STARTING]
 1. ${WORKSPACE_ROOT}\docs\playbooks\MCP_TOOLING_PLAYBOOK.md
@@ -178,7 +190,7 @@ For each wave (`2A`: `C01_rem`, `C02A`, `C02B`; `2B`: `C03`, `C04`; `2C`: `C05`,
 - Output: Return complete JSON matching C01_core_test_ledger.json accounting for 100% of active S0/S1 TEST_CASEs, S2-S4-deferred tags, and Unity Fixture / multi-stage macros, noting compile-time static_assert(!requires{...}) candidates for invalid-arg/invalid-state tests.
 ```
 
-### Template B — Blind Leg-2 Completeness / Safety Architect (`phase2-blind-*`, `'pro'`)
+### Template B — Blind Leg-2 Completeness / Safety Architect (`phase2-blind-completeness`: `"Gemini Helium (High)"`; `phase2-blind-architect`: `'pro'`/`"Gemini Helium (XHigh)"` for Tier 1, `"Gemini Helium (High)"` for Tier 2)
 ```text
 [LAYER 1 — PLAYBOOKS: read_file BEFORE STARTING]
 1. ${WORKSPACE_ROOT}\docs\playbooks\MCP_TOOLING_PLAYBOOK.md
@@ -191,7 +203,7 @@ For each wave (`2A`: `C01_rem`, `C02A`, `C02B`; `2B`: `C03`, `C04`; `2C`: `C05`,
 - Deliverables: Emit CMakeLists.txt, Charter-compliant .hpp contracts (Contract-Verified [Mode B+]), Tier-B docs/api/<domain>.md guide(s), and docs/phase2/<ChunkId>_design_report.md (6-part schema, 03 §3). Use core primitives (`idf_cpp::Error`, `UniqueHandle`, `TypestateHandle`, `ParentAnchor`/`ChildHandle`, `IsrCallback`/`IsrContext`, `DmaSafePayload`, `idf_cpp::caps`), and flag seam collisions explicitly for Phase 4.
 ```
 
-### Template C — Fresh Neon Auditor / Arbiter (`phase2-neon-auditor-arbiter`, `'inherit'`)
+### Template C — Fresh Neon Auditor / Arbiter (`phase2-neon-auditor-arbiter`, `"Gemini Neon (High)"` for Tier 1 & escalations; `'inherit'` `Neon (Medium)` for bounded Tier 2)
 ```text
 [LAYER 1 — PLAYBOOKS: read_file BEFORE STARTING]
 1. ${WORKSPACE_ROOT}\docs\playbooks\INDEPENDENT_AUDIT_PLAYBOOK.md

@@ -1,3 +1,5 @@
+> *Disclaimer: This project, its author(s), and its published components are independent and have no official affiliation with or endorsement by Espressif Systems.*
+
 # `idf_cpp_core`
 
 Zero-overhead, `-fno-exceptions -fno-rtti` C++26 core primitives for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
@@ -5,7 +7,7 @@ Zero-overhead, `-fno-exceptions -fno-rtti` C++26 core primitives for **ESP-IDF v
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp_core^0.3.3"
+idf.py add-dependency "muneebshere/idf_cpp_core^0.3.4"
 ```
 
 Requires ESP-IDF `v6.1+`, `-std=gnu++26`, `CONFIG_COMPILER_CXX_EXCEPTIONS=n`, and `CONFIG_COMPILER_CXX_RTTI=n`.

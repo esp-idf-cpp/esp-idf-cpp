@@ -1,3 +1,5 @@
+> *Disclaimer: This project, its author(s), and its published components are independent and have no official affiliation with or endorsement by Espressif Systems.*
+
 # `idf_cpp` — `esp-idf-cpp` Umbrella Component
 
 Umbrella C++26 meta-component for **ESP-IDF v6.1+**, re-exporting the core, event, timer, security, TLS, partition, HTTP, OTA, and IP libraries from [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp) through a single header (`#include "idf_cpp/idf_cpp.hpp"`).
@@ -7,7 +9,7 @@ Umbrella C++26 meta-component for **ESP-IDF v6.1+**, re-exporting the core, even
 ## Installation
 
 ```bash
-idf.py add-dependency "muneebshere/idf_cpp^0.3.3"
+idf.py add-dependency "muneebshere/idf_cpp^0.3.4"
 ```
 
 Requirements:

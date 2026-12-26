@@ -16,6 +16,10 @@ This document is the authoritative ruleset for all human developers, AI agents, 
 ## 2. Multi-Component Library Layout & Naming Conventions
 - **Component Structure:**
   - Domain libraries live under `components/idf_cpp_<domain>/` (e.g., `idf_cpp_core`, `idf_cpp_rtos`, `idf_cpp_gpio`, `idf_cpp_wifi`).
+  - **Component `README.md` Affiliation Disclaimer:** Every new component `README.md` (as well as the root `README.md`) **MUST** include the following identical one-line disclaimer at the very top (line 1, above the `#` title):
+    ```markdown
+    > *Disclaimer: This project, its author(s), and its published components are independent and have no official affiliation with or endorsement by Espressif Systems.*
+    ```
   - `components/idf_cpp/` is the umbrella meta-component re-exporting enabled domain packages via `#include "idf_cpp/idf_cpp.hpp"`.
   - Root `CMakeLists.txt` + `main/` serves as the unified Unity verification harness and generates a single root `compile_commands.json` (mirrored from `build/compile_commands.json` via `touch_sync`) so `esp-clangd` indexes the entire multi-component library cleanly.
 - **Public Header & Namespace Convention (`ADR-002`):**
@@ -94,7 +98,8 @@ This document is the authoritative ruleset for all human developers, AI agents, 
   - **Active Consumer Fast-Track (`ADR-015`):** Execute full vertical Mode A slices (`Stage 1A → Stage 1B`) for `motivating-firmware-project` per [`docs/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md`](docs/internal/planning/10_STAGE_1A_1B_FAST_TRACK_PLAN.md) with pre-locked cross-domain seams and `main` kept 100% link-complete, before resuming Mode B+ Hybrid across the remaining S1/Option 1 chunks.
   - **Mode B+ Hybrid Baseline (`ADR-006`):** `idf_cpp_core` implemented & tested in Phase 1 → syntax-verified `.hpp` contracts & Leg-1 test ledgers across remaining S1 chunks → **Option 4A Bounded Seam-Only `/swarm` Council** locking remaining cross-domain seams → strictly out-of-swarm Dual Global Audit → prioritized implementation + test waves.
   - **Mandatory Phase-0 Layer C Gate (`ADR-010`):** Before chunk design starts, an exhaustive per-header Option 2 audit must be presented and approved by the user to finalize exact Option 1 inclusions.
-- **Anti-Groupthink Audit Invariant:**
+- **Anti-Groupthink Audit Invariant & Subagent Model Policy (`docs/internal/DELEGATION_STRATEGY_AND_GUIDELINES.md`, Updated `2026-12-27`):**
+  - Follow [`docs/internal/DELEGATION_STRATEGY_AND_GUIDELINES.md`](docs/internal/DELEGATION_STRATEGY_AND_GUIDELINES.md) for all subagent routing and effort allocation: **`Gemini Helium` supersedes `Gemini Hydrogen`** (confirmed by live Antigravity docs). Default workhorse tier is **`"Gemini Helium (High)"`** (coarse `'flash'` still aliases legacy `gemini-4-hydrogen-tiered-high`), tightly scoped mechanical/shallow discovery uses **`"Gemini Helium (Medium)"`/`(Low)`**, high-ROI Tier-1 architecture/escalation uses **`'pro'`** (`gemini-helium-tiered-xhigh`) or **`"Gemini Helium (XHigh)"`**, and Option 1A `Neon (Medium)` coordinators spawn Tier-1 Audits/Arbiters directly via **`"Gemini Neon (High)"`** when prompt-authorized (UI toggle + `'inherit'` fallback).
   - Auditors and Arbiters **always** run in fresh, zero-shared-context conversations and **always read raw ESP-IDF C headers before reading the author's report**.
   - Phase 5 Global Auditors remain **strictly outside** the Phase 4 `/swarm`.
 - **Contract-Anchored Three-Leg Test Mirroring (`ADR-007`):**
