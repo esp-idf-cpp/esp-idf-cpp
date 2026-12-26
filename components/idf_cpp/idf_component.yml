@@ -1,9 +1,9 @@
 version: "0.3.4"
 description: "Umbrella C++26 component re-exporting core, event, timer, security, TLS, partition, HTTP, OTA, and IP libraries for ESP-IDF v6.1+"
-url: "https://github.com/muneebshere/esp-idf-cpp"
-repository: "https://github.com/muneebshere/esp-idf-cpp.git"
-documentation: "https://github.com/muneebshere/esp-idf-cpp#readme"
-issues: "https://github.com/muneebshere/esp-idf-cpp/issues"
+url: "https://github.com/esp-idf-cpp/esp-idf-cpp"
+repository: "https://github.com/esp-idf-cpp/esp-idf-cpp.git"
+documentation: "https://github.com/esp-idf-cpp/esp-idf-cpp#readme"
+issues: "https://github.com/esp-idf-cpp/esp-idf-cpp/issues"
 license: "MIT"
 targets:
   - esp32

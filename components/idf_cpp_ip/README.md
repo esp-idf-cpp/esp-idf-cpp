@@ -2,7 +2,7 @@
 
 # `idf_cpp_ip`
 
-Zero-allocation `constexpr` IPv4/IPv6 address value types and lwIP / `esp_netif` adapters for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Zero-allocation `constexpr` IPv4/IPv6 address value types and lwIP / `esp_netif` adapters for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -27,5 +27,5 @@ Header: `#include "idf_cpp/net/ip_address.hpp"` (namespace `idf_cpp::net`).
 
 ## Documentation & Links
 
-- [IP API Guide (`docs/api/ip.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/ip.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [IP API Guide (`docs/api/ip.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/ip.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

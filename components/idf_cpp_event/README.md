@@ -2,7 +2,7 @@
 
 # `idf_cpp_event`
 
-Typed, use-after-free-safe C++26 wrappers over ESP-IDF `esp_event` loops and subscriptions (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Typed, use-after-free-safe C++26 wrappers over ESP-IDF `esp_event` loops and subscriptions (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -48,5 +48,5 @@ idf_cpp::Status example() noexcept {
 
 ## Documentation & Links
 
-- [Event API Guide (`docs/api/event.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/event.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Event API Guide (`docs/api/event.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/event.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

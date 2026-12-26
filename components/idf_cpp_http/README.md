@@ -2,7 +2,7 @@
 
 # `idf_cpp_http`
 
-RAII HTTP/HTTPS server, HTTP client, and TCP/SSL/WebSocket/SOCKS transports for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+RAII HTTP/HTTPS server, HTTP client, and TCP/SSL/WebSocket/SOCKS transports for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -30,5 +30,5 @@ Umbrella header: `#include "idf_cpp/http/http.hpp"` (namespace `idf_cpp::http`).
 
 ## Documentation & Links
 
-- [HTTP API Guide (`docs/api/http.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/http.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [HTTP API Guide (`docs/api/http.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/http.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

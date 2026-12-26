@@ -2,7 +2,7 @@
 
 # `idf_cpp_prov`
 
-Modular `protocomm` and Wi-Fi provisioning endpoints (BLE, SoftAP, HTTP, Console) without shadow manager tasks for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Modular `protocomm` and Wi-Fi provisioning endpoints (BLE, SoftAP, HTTP, Console) without shadow manager tasks for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -32,5 +32,5 @@ Umbrella header: `#include "idf_cpp/prov/prov.hpp"` (namespace `idf_cpp::prov`).
 
 ## Documentation & Links
 
-- [Provisioning API Guide (`docs/api/prov.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/prov.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Provisioning API Guide (`docs/api/prov.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/prov.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

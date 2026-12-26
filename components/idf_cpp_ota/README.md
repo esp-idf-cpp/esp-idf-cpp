@@ -2,7 +2,7 @@
 
 # `idf_cpp_ota`
 
-Pull HTTPS OTA, zero-pre-erase push OTA, dual-slot rollback, and image metadata wrappers for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Pull HTTPS OTA, zero-pre-erase push OTA, dual-slot rollback, and image metadata wrappers for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -31,5 +31,5 @@ Umbrella header: `#include "idf_cpp/ota/ota.hpp"` (namespace `idf_cpp::ota`).
 
 ## Documentation & Links
 
-- [OTA API Guide (`docs/api/ota.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/ota.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [OTA API Guide (`docs/api/ota.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/ota.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

@@ -2,7 +2,7 @@
 
 # `idf_cpp_tls`
 
-RAII TLS client/server sessions, certificate bundles, key validation, and app image verification over ESP-IDF `esp-tls` / `mbedtls` (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+RAII TLS client/server sessions, certificate bundles, key validation, and app image verification over ESP-IDF `esp-tls` / `mbedtls` (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -31,5 +31,5 @@ Umbrella header: `#include "idf_cpp/tls/tls.hpp"` (namespace `idf_cpp::tls`).
 
 ## Documentation & Links
 
-- [TLS API Guide (`docs/api/tls.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/tls.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [TLS API Guide (`docs/api/tls.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/tls.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

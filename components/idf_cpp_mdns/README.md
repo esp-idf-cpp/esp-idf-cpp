@@ -2,7 +2,7 @@
 
 # `idf_cpp_mdns`
 
-Non-throwing RAII facade over `espressif/mdns` with scoped services, browse handles, and TXT builders for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Non-throwing RAII facade over `espressif/mdns` with scoped services, browse handles, and TXT builders for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -26,5 +26,5 @@ Header: `#include "idf_cpp/mdns/mdns.hpp"` (namespace `idf_cpp::mdns`).
 
 ## Documentation & Links
 
-- [mDNS API Guide (`docs/api/mdns.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/mdns.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [mDNS API Guide (`docs/api/mdns.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/mdns.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

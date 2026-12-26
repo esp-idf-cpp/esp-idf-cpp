@@ -2,7 +2,7 @@
 
 # `idf_cpp_core`
 
-Zero-overhead, `-fno-exceptions -fno-rtti` C++26 core primitives for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Zero-overhead, `-fno-exceptions -fno-rtti` C++26 core primitives for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -36,5 +36,5 @@ Umbrella header: `#include "idf_cpp/core/core.hpp"` (namespace `idf_cpp::core`, 
 
 ## Documentation & Links
 
-- [Core API Guide (`docs/api/core.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/core.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Core API Guide (`docs/api/core.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/core.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

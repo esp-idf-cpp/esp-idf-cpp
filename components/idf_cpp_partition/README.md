@@ -2,7 +2,7 @@
 
 # `idf_cpp_partition`
 
-Type-safe flash partition discovery, bounds-checked read/write/erase, and RAII mmap guards for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Type-safe flash partition discovery, bounds-checked read/write/erase, and RAII mmap guards for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -27,5 +27,5 @@ Header: `#include "idf_cpp/storage/partition.hpp"` (namespace `idf_cpp::storage`
 
 ## Documentation & Links
 
-- [Partition API Guide (`docs/api/partition.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/partition.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Partition API Guide (`docs/api/partition.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/partition.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

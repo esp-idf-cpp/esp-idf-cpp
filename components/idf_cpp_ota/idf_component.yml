@@ -1,9 +1,9 @@
 version: "0.3.4"
 description: "Pull HTTPS OTA, zero-pre-erase push OTA, dual-slot rollback, and image metadata wrappers"
-url: "https://github.com/muneebshere/esp-idf-cpp"
-repository: "https://github.com/muneebshere/esp-idf-cpp.git"
-documentation: "https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/ota.md"
-issues: "https://github.com/muneebshere/esp-idf-cpp/issues"
+url: "https://github.com/esp-idf-cpp/esp-idf-cpp"
+repository: "https://github.com/esp-idf-cpp/esp-idf-cpp.git"
+documentation: "https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/ota.md"
+issues: "https://github.com/esp-idf-cpp/esp-idf-cpp/issues"
 license: "MIT"
 targets:
   - esp32

@@ -2,7 +2,7 @@
 
 # `idf_cpp_sec`
 
-Bounded PSA Crypto, zeroizing `SecretBuffer`, hardware entropy/crypto locks, and NVS encryption wrappers for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Bounded PSA Crypto, zeroizing `SecretBuffer`, hardware entropy/crypto locks, and NVS encryption wrappers for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -32,5 +32,5 @@ Umbrella header: `#include "idf_cpp/sec/sec.hpp"` (namespace `idf_cpp::sec`).
 
 ## Documentation & Links
 
-- [Security API Guide (`docs/api/sec.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/sec.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Security API Guide (`docs/api/sec.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/sec.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

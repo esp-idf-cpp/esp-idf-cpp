@@ -14,7 +14,7 @@ Thank you for your interest in contributing to `esp-idf-cpp`! This guide covers 
 Clone the repository and build the unified verification harness:
 
 ```bash
-git clone https://github.com/muneebshere/esp-idf-cpp.git
+git clone https://github.com/esp-idf-cpp/esp-idf-cpp.git
 cd esp-idf-cpp
 idf.py set-target esp32
 idf.py build

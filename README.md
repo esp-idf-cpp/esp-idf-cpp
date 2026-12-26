@@ -4,7 +4,7 @@
 
 **Zero-overhead, memory-safe C++26 components for ESP-IDF v6.1+.**
 
-[![CI](https://github.com/muneebshere/esp-idf-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/muneebshere/esp-idf-cpp/actions/workflows/ci.yml)
+[![CI](https://github.com/esp-idf-cpp/esp-idf-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/esp-idf-cpp/esp-idf-cpp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.1%2B-E7352C.svg)](https://docs.espressif.com/projects/esp-idf/en/v6.1/)
 [![C++26](https://img.shields.io/badge/C%2B%2B-gnu%2B%2B26-00599C.svg)](docs/DECISIONS.md#adr-003-c26-runtime-baseline--fno-exceptions--fno-rtti--optional-layer-2-idf_cppasync)
@@ -73,7 +73,7 @@ In your component's `idf_component.yml`:
 dependencies:
   muneebshere/idf_cpp_core:
     version: "^0.3.4"
-    git: https://github.com/muneebshere/esp-idf-cpp.git
+    git: https://github.com/esp-idf-cpp/esp-idf-cpp.git
     path: components/idf_cpp_core
 ```
 

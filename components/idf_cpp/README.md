@@ -2,7 +2,7 @@
 
 # `idf_cpp` — `esp-idf-cpp` Umbrella Component
 
-Umbrella C++26 meta-component for **ESP-IDF v6.1+**, re-exporting the core, event, timer, security, TLS, partition, HTTP, OTA, and IP libraries from [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp) through a single header (`#include "idf_cpp/idf_cpp.hpp"`).
+Umbrella C++26 meta-component for **ESP-IDF v6.1+**, re-exporting the core, event, timer, security, TLS, partition, HTTP, OTA, and IP libraries from [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp) through a single header (`#include "idf_cpp/idf_cpp.hpp"`).
 
 > **Distinct from `espressif/esp-idf-cxx`:** All symbols live in `namespace idf_cpp` (`#include "idf_cpp/..."`), allowing coexistence with `namespace idf` without ODR collisions.
 
@@ -67,8 +67,8 @@ idf_cpp::Result<idf_cpp::timer::HighResTimer> start_heartbeat() noexcept {
 
 ## Documentation & Links
 
-- [Project README](https://github.com/muneebshere/esp-idf-cpp#readme)
-- [Full Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md)
-- [API Guides](https://github.com/muneebshere/esp-idf-cpp/tree/main/docs/api)
-- [Architecture Decisions](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/DECISIONS.md)
-- [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Project README](https://github.com/esp-idf-cpp/esp-idf-cpp#readme)
+- [Full Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md)
+- [API Guides](https://github.com/esp-idf-cpp/esp-idf-cpp/tree/main/docs/api)
+- [Architecture Decisions](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/DECISIONS.md)
+- [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

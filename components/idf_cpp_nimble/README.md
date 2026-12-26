@@ -2,7 +2,7 @@
 
 # `idf_cpp_nimble`
 
-Typestate NimBLE host lifecycle, move-only `os_mbuf` RAII, GAP service, and NVS bond storage for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+Typestate NimBLE host lifecycle, move-only `os_mbuf` RAII, GAP service, and NVS bond storage for **ESP-IDF v6.1+** (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -31,5 +31,5 @@ Umbrella header: `#include "idf_cpp/bt/nimble/nimble.hpp"` (namespace `idf_cpp::
 
 ## Documentation & Links
 
-- [NimBLE API Guide (`docs/api/nimble.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/nimble.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [NimBLE API Guide (`docs/api/nimble.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/nimble.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)

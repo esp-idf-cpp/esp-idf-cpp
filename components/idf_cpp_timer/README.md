@@ -2,7 +2,7 @@
 
 # `idf_cpp_timer`
 
-High-resolution 64-bit microsecond timer and `std::chrono`-compatible `SteadyClock` over ESP-IDF `esp_timer` (part of [`esp-idf-cpp`](https://github.com/muneebshere/esp-idf-cpp)).
+High-resolution 64-bit microsecond timer and `std::chrono`-compatible `SteadyClock` over ESP-IDF `esp_timer` (part of [`esp-idf-cpp`](https://github.com/esp-idf-cpp/esp-idf-cpp)).
 
 ## Installation
 
@@ -44,5 +44,5 @@ idf_cpp::Result<idf_cpp::timer::HighResTimer> make_heartbeat() noexcept {
 
 ## Documentation & Links
 
-- [Timer API Guide (`docs/api/timer.md`)](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/api/timer.md)
-- [`esp-idf-cpp` Repository](https://github.com/muneebshere/esp-idf-cpp) · [Roadmap](https://github.com/muneebshere/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/muneebshere/esp-idf-cpp/blob/main/LICENSE)
+- [Timer API Guide (`docs/api/timer.md`)](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/api/timer.md)
+- [`esp-idf-cpp` Repository](https://github.com/esp-idf-cpp/esp-idf-cpp) · [Roadmap](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/docs/ROADMAP.md) · [MIT License](https://github.com/esp-idf-cpp/esp-idf-cpp/blob/main/LICENSE)
